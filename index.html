@@ -4,10 +4,10 @@
 	<link rel="icon" type="image/png" href="SLogo.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skyhaze Productions</title>
-    <meta name="description" content="Skyhaze Productions — Indie video game development.">
-    <meta name="keywords" content="video games, indie games, game studio, Skyhaze, productions">
-    <meta name="author" content="Andrei Zagorschi">
+    <title>Skyhaze</title>
+    <meta name="description" content="Skyhaze - Developer. Philosopher. Fitness.">
+    <meta name="keywords" content="video games, indie games, game dev, Skyhaze, fitness, philosophy">
+    <meta name="author" content="Skyhaze">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -201,6 +201,13 @@
         }
         .card p { color: var(--text); margin: 0 0 12px; }
         .card p:last-child { margin-bottom: 0; }
+        .about-highlight {
+            font-family: 'Rajdhani', 'Inter', sans-serif;
+            font-size: 1.5rem;
+            color: var(--yellow);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
 
         .entry-list {
             display: grid;
@@ -280,6 +287,24 @@
             border-radius: 10px;
             padding: 14px 16px;
         }
+        .contact-row .social-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-height: 76px;
+            padding: 18px 20px;
+            color: var(--text);
+            text-decoration: none;
+        }
+        .contact-row .social-item:hover { border-color: var(--green); }
+        .social-item .social-icon {
+            width: 32px;
+            height: 32px;
+            flex: 0 0 32px;
+            color: var(--green);
+        }
+        .social-item .social-copy { min-width: 0; }
+        .social-item .social-copy .label { margin-bottom: 2px; }
         .contact-row .label {
             display: block;
             font-family: 'Rajdhani', sans-serif;
@@ -319,35 +344,34 @@
 
     <header>
         <img src="SLogo.png" alt="Skyhaze Productions logo">
-        <span>Skyhaze Productions</span>
+        <span>Skyhaze</span>
     </header>
 
     <section class="hero">
         <div class="haze" aria-hidden="true"></div>
         <div class="hero-inner">
-            <div class="eyebrow">Indie Game Development</div>
-            <h1>Skyhaze Productions</h1>
-            <p class="tagline">A solo game development project by Andrei Zagorschi, focused on small, polished experiences.</p>
+            <h1>Skyhaze</h1>
+            <p class="tagline">Indie game developer, fitness enthusiast & philosopher</p>
         </div>
     </section>
 
     <nav class="tabs" aria-label="Site sections">
         <button class="tab-button active" data-tab="about">About</button>
-        <button class="tab-button" data-tab="projects">Final Defenders</button>
-        <button class="tab-button" data-tab="roblox">Roblox Games</button>
-        <button class="tab-button" data-tab="contact">Contact</button>
+        <button class="tab-button" data-tab="games">Games</button>
+        <button class="tab-button" data-tab="contact">Socials</button>
     </nav>
 
     <main id="main">
         <div id="about" class="tab-panel active">
             <div class="card">
-                <h2>About</h2>
-                <p>Skyhaze Productions is an indie game initiative focused on small, polished experiences built by one person.</p>
+                <h2>About Me</h2>
+                <p>Initially a gamer, became a <span class="about-highlight">software developer</span>.<br>Studied unconventional <span class="about-highlight">fitness</span> &amp; <span class="about-highlight">nutrition</span>.<br>Student of <span class="about-highlight">Stoic</span> &amp; <span class="about-highlight">Cynic</span> schools of philosophy.</p>
             </div>
         </div>
 
-        <div id="projects" class="tab-panel">
-            <div class="card">
+        <div id="games" class="tab-panel">
+            <div class="entry-list">
+                <div class="card">
                 <h2>Final Defenders</h2>
                 <img class="media-16x9" src="final-defenders-screenshot.png" alt="Final Defenders gameplay screenshot showing tower-defense combat">
                 <p>A solo-developed mobile game combining strategy, tower-defense, and roguelike elements.</p>
@@ -357,17 +381,12 @@
                 </ul>
                 <div class="btn-row">
                     <a class="btn" href="https://play.google.com/store/apps/details?id=com.Skyhaze.FinalDefenders" target="_blank" rel="noopener">Google Play Store Link →</a>
-                    <a class="btn btn-outline" href="https://www.instagram.com/finaldefenders/" target="_blank" rel="noopener">Follow on Instagram →</a>
                 </div>
-            </div>
-        </div>
-
-        <div id="roblox" class="tab-panel">
-            <div class="card">
-                <h2>Roblox Games</h2>
-                <p>Games developed & published on the Roblox platform, using the Lua programming language</p>
-            </div>
-            <div class="entry-list">
+                </div>
+                <div class="card">
+                    <h2>Roblox Games</h2>
+                    <p>Games developed &amp; published on the Roblox platform, using the Lua programming language</p>
+                </div>
                 <div class="card">
                     <img class="media-16x9" src="medieval-street-life-screenshot.jpg" alt="Medieval Street Life screenshot">
                     <h3>Medieval Street Life</h3>
@@ -385,8 +404,19 @@
 
         <div id="contact" class="tab-panel">
             <div class="card">
-                <h2>Contact</h2>
+                <h2>Socials</h2>
                 <div class="contact-row">
+                    <a class="item social-item" href="https://www.instagram.com/skyhaze67/" target="_blank" rel="noopener" aria-label="Skyhaze67 on Instagram">
+                        <svg class="social-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/>
+                        </svg>
+                        <span class="social-copy">
+                            <span class="label">Instagram</span>
+                            <strong>@skyhaze67</strong>
+                        </span>
+                    </a>
                     <div class="item">
                         <span class="label">Business inquiries</span>
                         <a href="mailto:skyhazeproductions@gmail.com">skyhazeproductions@gmail.com</a>
@@ -401,7 +431,7 @@
     </main>
 
     <footer>
-        © 2026 Skyhaze Productions — Andrei Zagorschi
+        © 2026 Skyhaze
     </footer>
 
     <script>
