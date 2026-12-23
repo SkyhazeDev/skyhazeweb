@@ -1,14 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<link rel="icon" type="image/png" href="SLogo.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skyhaze</title>
+    <title>Skyhaze | Indie Game Developer</title>
     <link rel="canonical" href="https://www.skyhaze.net/">
-    <meta name="description" content="Skyhaze - Developer. Philosopher. Fitness.">
+    <meta name="description" content="Skyhaze is a solo indie game developer, a philosopher, fitness enthusiast &amp; gamer, who embodies a free spirited way of life. Want to learn more about this mindset?">
     <meta name="keywords" content="video games, indie games, game dev, Skyhaze, fitness, philosophy">
     <meta name="author" content="Skyhaze">
+    <meta name="theme-color" content="#0d180f">
+
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Social previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Skyhaze">
+    <meta property="og:url" content="https://www.skyhaze.net/">
+    <meta property="og:title" content="Skyhaze | Indie Game Developer">
+    <meta property="og:description" content="Skyhaze is a solo indie game developer, a philosopher, fitness enthusiast &amp; gamer, who embodies a free spirited way of life. Want to learn more about this mindset?">
+    <meta property="og:image" content="https://www.skyhaze.net/social-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Skyhaze logo with the text: Indie game developer, philosopher &amp; fitness enthusiast">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.skyhaze.net/#website",
+          "name": "Skyhaze",
+          "alternateName": "skyhaze.net",
+          "url": "https://www.skyhaze.net/",
+          "inLanguage": "en",
+          "publisher": {
+            "@id": "https://www.skyhaze.net/#skyhaze"
+          }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://www.skyhaze.net/#page",
+          "url": "https://www.skyhaze.net/",
+          "name": "Skyhaze | Indie Game Developer",
+          "isPartOf": {
+            "@id": "https://www.skyhaze.net/#website"
+          },
+          "mainEntity": {
+            "@id": "https://www.skyhaze.net/#skyhaze"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.skyhaze.net/#skyhaze",
+          "name": "Skyhaze",
+          "alternateName": "SkyhazeDev",
+          "url": "https://www.skyhaze.net/",
+          "image": "https://www.skyhaze.net/SLogo.png",
+          "description": "Solo indie game developer, philosopher, fitness enthusiast and gamer.",
+          "jobTitle": "Indie Game Developer",
+          "knowsAbout": [
+            "Indie game development",
+            "Roblox game development",
+            "Stoicism",
+            "Cynicism",
+            "Fitness",
+            "Nutrition"
+          ],
+          "sameAs": [
+            "https://www.instagram.com/skyhazedev/",
+            "https://www.youtube.com/@SkyhazeDev",
+            "https://www.reddit.com/user/skyhaze01/"
+          ]
+        },
+        {
+          "@type": "VideoGame",
+          "name": "Final Defenders",
+          "url": "https://play.google.com/store/apps/details?id=com.Skyhaze.FinalDefenders",
+          "image": "https://www.skyhaze.net/final-defenders-screenshot.png",
+          "description": "A solo-developed mobile game combining strategy, tower-defense, and roguelike elements.",
+          "gamePlatform": "Android",
+          "genre": [
+            "Strategy",
+            "Tower defense",
+            "Roguelike"
+          ],
+          "author": {
+            "@id": "https://www.skyhaze.net/#skyhaze"
+          }
+        },
+        {
+          "@type": "VideoGame",
+          "name": "Medieval Street Life",
+          "url": "https://www.roblox.com/games/115559065482458/Medieval-Street-Life",
+          "image": "https://www.skyhaze.net/medieval-street-life-screenshot.jpg",
+          "description": "A medieval-themed street life PVP experience on Roblox.",
+          "gamePlatform": "Roblox",
+          "genre": "PVP",
+          "author": {
+            "@id": "https://www.skyhaze.net/#skyhaze"
+          }
+        },
+        {
+          "@type": "VideoGame",
+          "name": "Escape the Creepypastas",
+          "url": "https://www.roblox.com/games/86243212540961/Escape-the-Creepypastas",
+          "image": "https://www.skyhaze.net/escape-the-creepypastas-screenshot.jpg",
+          "description": "Every round, each player must collect 3 keys to escape.",
+          "gamePlatform": "Roblox",
+          "genre": "Horror",
+          "author": {
+            "@id": "https://www.skyhaze.net/#skyhaze"
+          }
+        }
+      ]
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -374,7 +486,7 @@
             <div class="entry-list">
                 <div class="card">
                 <h2>Final Defenders</h2>
-                <img class="media-16x9" src="final-defenders-screenshot.png" alt="Final Defenders gameplay screenshot showing tower-defense combat">
+                <img loading="lazy" class="media-16x9" src="final-defenders-screenshot.png" alt="Final Defenders gameplay screenshot showing tower-defense combat">
                 <p>A solo-developed mobile game combining strategy, tower-defense, and roguelike elements.</p>
                 <ul class="feature-list">
                     <li>The game never ends — continuously buy upgrades suited to your play style as enemies keep getting stronger.</li>
@@ -389,13 +501,13 @@
                     <p>Games developed &amp; published on the Roblox platform, using the Lua programming language</p>
                 </div>
                 <div class="card">
-                    <img class="media-16x9" src="medieval-street-life-screenshot.jpg" alt="Medieval Street Life screenshot">
+                    <img loading="lazy" class="media-16x9" src="medieval-street-life-screenshot.jpg" alt="Medieval Street Life screenshot">
                     <h3>Medieval Street Life</h3>
                     <p>A medieval-themed street life PVP experience on Roblox.</p>
                     <a class="btn" href="https://www.roblox.com/games/115559065482458/Medieval-Street-Life" target="_blank" rel="noopener">Play on Roblox →</a>
                 </div>
                 <div class="card">
-                    <img class="media-16x9" src="escape-the-creepypastas-screenshot.jpg" alt="Escape the Creepypastas screenshot">
+                    <img loading="lazy" class="media-16x9" src="escape-the-creepypastas-screenshot.jpg" alt="Escape the Creepypastas screenshot">
                     <h3>Escape the Creepypastas</h3>
                     <p>Every round, each player must collect 3 keys to escape. Will you leave your friends behind, or help them escape too?</p>
                     <a class="btn" href="https://www.roblox.com/games/86243212540961/Escape-the-Creepypastas" target="_blank" rel="noopener">Play on Roblox →</a>
@@ -407,7 +519,7 @@
             <div class="card">
                 <h2>Socials</h2>
                 <div class="contact-row">
-                    <a class="item social-item" href="https://www.instagram.com/skyhaze67/" target="_blank" rel="noopener" aria-label="Skyhaze67 on Instagram">
+                    <a class="item social-item" href="https://www.instagram.com/skyhazedev/" target="_blank" rel="me noopener" aria-label="skyhazedev on Instagram">
                         <svg class="social-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/>
                             <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
@@ -415,7 +527,33 @@
                         </svg>
                         <span class="social-copy">
                             <span class="label">Instagram</span>
-                            <strong>@skyhaze67</strong>
+                            <strong>@skyhazedev</strong>
+                        </span>
+                    </a>
+                    <a class="item social-item" href="https://www.youtube.com/@SkyhazeDev" target="_blank" rel="me noopener" aria-label="SkyhazeDev on YouTube">
+                        <svg class="social-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="2" y="5" width="20" height="14" rx="4" stroke="currentColor" stroke-width="2"/>
+                            <path d="M10 9l5 3-5 3z" fill="currentColor"/>
+                        </svg>
+                        <span class="social-copy">
+                            <span class="label">YouTube</span>
+                            <strong>@SkyhazeDev</strong>
+                        </span>
+                    </a>
+                    <a class="item social-item" href="https://www.reddit.com/user/skyhaze01/" target="_blank" rel="me noopener" aria-label="skyhaze01 on Reddit">
+                        <svg class="social-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <ellipse cx="12" cy="14.5" rx="8" ry="6" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 8.5l1.2-5 4 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="18.5" cy="4.75" r="1.5" fill="currentColor"/>
+                            <circle cx="3.25" cy="11" r="1.75" fill="currentColor"/>
+                            <circle cx="20.75" cy="11" r="1.75" fill="currentColor"/>
+                            <circle cx="9" cy="13.5" r="1.3" fill="currentColor"/>
+                            <circle cx="15" cy="13.5" r="1.3" fill="currentColor"/>
+                            <path d="M9 16.75c1.8 1.3 4.2 1.3 6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span class="social-copy">
+                            <span class="label">Reddit</span>
+                            <strong>u/skyhaze01</strong>
                         </span>
                     </a>
                     <div class="item">
