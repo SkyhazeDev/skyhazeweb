@@ -25,12 +25,12 @@ main { flex: 1; position: relative; }
 .fill { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* Menu: paper tabs hanging from the top edge */
-.menu { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; align-items: flex-start; padding-inline: var(--gutter); }
+.menu { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; gap: 3.7vw; align-items: flex-start; padding-inline: var(--gutter); }
 .brand { padding: 20px 0; font: 700 30px/1 var(--name); color: var(--white); text-decoration: none; }
-.menu ul { display: flex; gap: 10px; }
-.menu li a { display: block; padding: 22px 28px 13px; background: var(--paper); color: var(--ink); font: 400 25px/1 var(--label); text-decoration: none; border-radius: 0 0 9px 9px; box-shadow: 0 8px 20px #000a; transition: padding .15s; }
-.menu li a:hover { padding-top: 30px; }
-.menu li a[aria-current] { background: var(--green); padding-top: 30px; }
+.menu ul { display: flex; gap: clamp(8px, .65vw, 12px); }
+.menu li a { display: block; padding: .95em 1.1em .6em; background: var(--paper); color: var(--ink); font: 400 clamp(27px, 1.9vw, 38px)/1 var(--label); text-decoration: none; border-radius: 0 0 9px 9px; box-shadow: 0 8px 20px #000a; transition: padding .15s; }
+.menu li a:hover { padding-top: 1.2em; }
+.menu li a[aria-current] { background: var(--green); padding-top: 1.2em; }
 
 /* Paper slips */
 .slip { background: var(--paper); color: var(--ink); padding: 14px 16px 12px; box-shadow: 0 10px 24px #000a; }
@@ -49,9 +49,11 @@ main { flex: 1; position: relative; }
 .subject { height: max(100svh - 52px, 650px); max-height: 1080px; position: relative; overflow: hidden; }
 .subject > svg { z-index: 2; pointer-events: none; }
 .intro { position: absolute; left: var(--gutter); bottom: clamp(28px, 6vh, 64px); z-index: 4; }
-.intro h1 { font: 700 clamp(84px, 13.5vw, 230px)/.8 var(--name); color: var(--white); letter-spacing: -.01em; }
+.intro h1 { position: relative; font: 700 clamp(84px, 12.3vw, 230px)/.8 var(--name); color: var(--white); letter-spacing: -.01em; }
+.intro h1.coded { color: transparent; }
+.intro h1 canvas { position: absolute; left: 0; top: -.3em; width: 2.8em; height: 1.42em; max-width: none; pointer-events: none; filter: drop-shadow(0 0 5px var(--black)) drop-shadow(0 0 14px var(--black)); }
 .intro > p { font-size: 20px; line-height: 1.45; margin: 46px 0 24px; width: min(32vw, 430px); }
-.slips { position: absolute; z-index: 3; top: 100px; bottom: clamp(28px, 6vh, 64px); width: clamp(236px, 21vw, 290px); right: 3.5%; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.slips { position: absolute; z-index: 3; top: clamp(28px, 6vh, 64px); bottom: clamp(28px, 6vh, 64px); width: clamp(236px, 21vw, 290px); right: 3.5%; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
 .slips .slip { font-size: 16px; line-height: 1.4; }
 
 /* Games */
@@ -83,13 +85,13 @@ main { flex: 1; position: relative; }
 
 footer { height: 52px; display: grid; place-items: center; font-size: 15px; color: #9dbba8; }
 
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
     .brand { display: none; }
     .menu { padding-inline: 16px; }
     .menu ul { width: 100%; gap: 8px; }
     .menu li { flex: 1; }
-    .menu li a { text-align: center; padding-inline: 6px; font-size: 22px; }
-    .subject { height: auto; max-height: none; padding: 64px 0 24px; }
+    .menu li a { text-align: center; padding-inline: 4px; font-size: clamp(22px, 5.9vw, 38px); }
+    .subject { height: auto; max-height: none; padding: clamp(68px, 15vw, 108px) 0 24px; }
     .subject > svg { display: none; }
     .figure { position: relative; height: clamp(320px, 48svh, 560px); }
     .intro { position: relative; bottom: 0; margin-top: 24px; padding-right: var(--gutter); left: 0; padding-left: var(--gutter); }

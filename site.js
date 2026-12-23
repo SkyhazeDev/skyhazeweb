@@ -1,10 +1,10 @@
-// Code rain, the half-code figure on the home page, and the game screenshots that break up into code.
+// Code rain, the home page title and half-code figure, and the game screenshots that break up into code.
 // Everything here is decoration: all text and links are in the HTML and work without it.
 {
     const $ = (s, r = document) => r.querySelector(s);
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const GLYPHS = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂ0123456789<>*+=';
-    const narrow = () => innerWidth <= 1000;
+    const narrow = () => innerWidth <= 1200;
     // Opened straight from a folder, "./" would list the files instead of showing the home page
     if (location.protocol === 'file:') document.querySelectorAll('a[href="./"]').forEach(a => { a.href = 'index.html'; });
 
@@ -126,6 +126,54 @@
         }, 12);
         });
     }
+
+    // The home page title: two layers of falling characters, trimmed to the letter shapes
+    const name = $('.intro h1');
+    if (name) document.fonts.load('700 100px "Saira Extra Condensed"').then(() => {
+        const text = name.textContent, c = document.createElement('canvas'), mask = document.createElement('canvas');
+        c.setAttribute('aria-hidden', 'true');
+        name.append(c); name.classList.add('coded');
+        let cw, ch, cells;
+        const build = (W, H) => {
+            const size = W / 2.8, r = c.width / W, top = size * .3; // the canvas is 2.8em wide and starts .3em above the title
+            mask.width = c.width; mask.height = c.height;
+            const s = mask.getContext('2d', { willReadFrequently: true });
+            s.setTransform(r, 0, 0, r, 0, 0); s.font = `700 ${size}px "Saira Extra Condensed", Impact, sans-serif`; s.letterSpacing = '-.01em';
+            const m = s.measureText(text), up = m.fontBoundingBoxAscent, down = m.fontBoundingBoxDescent;
+            s.fillText(text, 0, top + (size * .8 - up - down) / 2 + up);
+            const px = s.getImageData(0, 0, mask.width, mask.height).data;
+            cw = Math.max(3.1, size / 36); ch = cw * 1.254; cells = [];
+            for (let i = 0; (i + 1) * cw < W; i++) {
+                const col = []; let any = false;
+                for (let j = 0; (j + 1) * ch < H; j++) {
+                    let a = 0;
+                    for (const p of [.15, .38, .62, .85]) for (const q of [.15, .38, .62, .85]) a += px[(((j + q) * ch * r | 0) * mask.width + ((i + p) * cw * r | 0)) * 4 + 3] / 4080;
+                    any ||= a > .3; col.push([i, j, a > .04]);
+                }
+                if (any) cells.push(...col);
+            }
+        };
+        canvas(c, (g, W, H, t, resized) => {
+            if (resized) build(W, H);
+            g.clearRect(0, 0, W, H); font(g, cw * 1.346, 700);
+            const small = W < 308, stray = [];
+            const put = (i, j, x, y, o, bold) => {
+                const s = GLYPHS[Math.floor(rnd(i * 91 + j * 17 + o + Math.floor(t * 2.4 * rnd(j + i + o))) * GLYPHS.length)];
+                g.fillText(s, x + cw / 2, y + ch * .88); if (bold) g.strokeText(s, x + cw / 2, y + ch * .88);
+            };
+            g.lineWidth = cw * .06; g.lineJoin = 'round';
+            for (const [i, j, inside] of cells) {
+                const x = i * cw, y = j * ch, b = ((t * 9.45 * (.6 + rnd(i)) + rnd(i + 9) * 60 - j) % 30 + 30) % 30, f = Math.max(0, 1 - b / 20);
+                if (!inside) { if (f > .1 && rnd(i + 70) > .45) stray.push([i, j, x, y, f]); continue; }
+                g.fillStyle = g.strokeStyle = f > .93 ? '#fff' : `rgb(${128 + 112 * f | 0},${250 + 5 * f | 0},${174 + 72 * f | 0})`;
+                if (small) { g.globalAlpha = .34; g.fillRect(x, y, cw + .2, ch + .2); g.globalAlpha = 1; }
+                put(i, j, x, y, 0, true);
+                g.globalAlpha = .8; put(i, j, x + cw / 2, y + ch / 2, 500); g.globalAlpha = 1;
+            }
+            g.globalCompositeOperation = 'destination-in'; g.drawImage(mask, 0, 0, W, H); g.globalCompositeOperation = 'source-over';
+            for (const [i, j, x, y, f] of stray) { g.fillStyle = `rgba(80,205,128,${f * .3})`; put(i, j, x, y, 0); }
+        }, 12);
+    });
 
     // Screenshots break up into code towards one edge
     document.querySelectorAll('.work').forEach((work, n) => {
